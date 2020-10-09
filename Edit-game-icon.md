@@ -6,3 +6,5 @@ When you active icon changer in description, the extension changes game icon in 
 
 After making your choice, you must press "Apply icons" and restart application.
 Same thing after "Restore icons".
+
+![](https://i.imgur.com/dsOgiBK.png)
