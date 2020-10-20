@@ -3,6 +3,7 @@
 * [Edit current theme](https://github.com/Lacro59/playnite-thememodifier-plugin/wiki/Edit-current-theme)
 * [Edit current theme constants](https://github.com/Lacro59/playnite-thememodifier-plugin/wiki/Edit-current-theme-constants)
 * [Edit game icon](https://github.com/Lacro59/playnite-thememodifier-plugin/wiki/Edit-game-icon)
+* [Get color for you theme from another](https://github.com/Lacro59/playnite-thememodifier-plugin/wiki/Get-color-for-you-theme-from-another)
 
 ## Custom theme
 * [Integrate editable constants](https://github.com/Lacro59/playnite-thememodifier-plugin/wiki/Integrate-editable-constants)
