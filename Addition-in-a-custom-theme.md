@@ -66,6 +66,27 @@ In full screen application only the differents resources are available.
 </StackPanel>
 ```
 
+## Example to use Tm_FeaturesList            
+```
+<Grid>
+    <ItemsControl ItemsSource="{DynamicResource Tm_FeaturesList}">
+        <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+                <UniformGrid Columns="{DynamicResource Tm_FeaturesListCount}" />
+            </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+            <DataTemplate>
+                <StackPanel Width="40" Height="40">
+                    <Image Width="38" Source="{Binding Icon}" Stretch="UniformToFill" 
+                            ToolTip="{Binding Name}" Margin="0,8.3,0,0" />
+                </StackPanel>
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>
+    </ItemsControl>
+</Grid>
+```
+
 ## Show list features
 ```
 <StackPanel Name="PART_TmFeaturesList" With="optional" Height="optional" />
