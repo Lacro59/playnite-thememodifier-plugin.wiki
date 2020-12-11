@@ -4,8 +4,8 @@ In full screen application only the differents resources are available.
 | Name                       | Type                   | Default       | Description                |
 | -------------------------- | ---------------------- | ------------- | -------------------------- |
 | Tm_HasData                 | bool                   | false         | if have data               |
-| Tm_FeaturesList            | List FeaturesItem      | List.Empty    | [details](https://github.com/Lacro59/playnite-thememodifier-plugin/blob/268303f857a2a03eef3d0225382ea44af2480523/Services/IcoFeatures.cs#L120)     |
 | Tm_FeaturesListCount       | int                    | 0             | count features items       |
+| Tm_FeaturesList            | List FeaturesItem      | List.Empty    | [details](https://github.com/Lacro59/playnite-thememodifier-plugin/blob/268303f857a2a03eef3d0225382ea44af2480523/Services/IcoFeatures.cs#L120)|
 
 # Code integration example with options "Custom theme integration"
 
