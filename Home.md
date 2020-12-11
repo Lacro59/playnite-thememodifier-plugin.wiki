@@ -6,4 +6,5 @@
 * [Get color for you theme from another](https://github.com/Lacro59/playnite-thememodifier-plugin/wiki/Get-color-for-you-theme-from-another)
 
 ## Custom theme
+* [Addition in a custom theme](https://github.com/Lacro59/playnite-thememodifier-plugin/wiki/Addition-in-a-custom-theme)
 * [Integrate editable constants](https://github.com/Lacro59/playnite-thememodifier-plugin/wiki/Integrate-editable-constants)
