@@ -12,6 +12,15 @@ If you have added new variable in _Constants.xaml_, it is possible to edit them 
 * VerticalAlignment
 * HorizontalAlignment
 
+## Information
+For Double & Int type, it's possible to define a minimum & maximum value with syntax:
+```
+Constants:
+  - DetailPanelOpacity(10,20): Details Panels Opacity
+  - DetailPanelLessOpacity(10,20)
+```
+
+
 ## Integrate in _theme.yaml_
 To allow editing of your variables, you must add the key.
 
