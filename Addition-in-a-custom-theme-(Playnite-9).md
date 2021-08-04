@@ -1,94 +1,40 @@
-In full screen application only the differents resources are available.
+You can see a example with [https://github.com/Lacro59/playnite-defaultextend-theme](https://github.com/Lacro59/playnite-defaultextend-theme).
 
-# Differents resources disponible with DynamicResource
-| Name                       | Type                   | Default       | Description                |
-| -------------------------- | ---------------------- | ------------- | -------------------------- |
-| Tm_HasData                 | bool                   | false         | if have data               |
-| Tm_FeaturesListCount       | int                    | 0             | count features items       |
-| Tm_FeaturesList            | List FeaturesItem      | List.Empty    | [details](https://github.com/Lacro59/playnite-thememodifier-plugin/blob/268303f857a2a03eef3d0225382ea44af2480523/Services/IcoFeatures.cs#L120)|
+# Differents resources disponible with _[PluginSettings](https://playnite.link/docs/playnite9/tutorials/extensions/customUiIntegration.html#plugin-settings)_
 
-# Code integration example with options "Custom theme integration"
+The _SourceName_ for the plugin is **ThemeModifier**
 
-## Show a element if there is data
+### Plugin settings
+
+| CustomOption                               | Type      | Default       | Description                                                           |
+| ------------------------------------------ | --------- | ------------- | --------------------------------------------------------------------- |
+| EnableIntegrationIcon                      | bool      | false         | Parameters to display or not the plugin custom icon shape.            | 
+
+# Integration of plugin elements with [ContentControl](https://playnite.link/docs/playnite9/tutorials/extensions/customUiIntegration.html#theme-integration)
+
+## Visibility 
+
+### Visibility according to the presence of the plugin
+
 ```
-<StackPanel Tag="{DynamicResource Th_HasData}">
-    <StackPanel.Style>
-        <Style>
-            <Setter Property="Visibility" Value="Visible" />
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="False">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-    </StackPanel.Style>
-
-    <here your custom code or a element predefined with extension>
+<StackPanel Visibility="{PluginStatus Plugin=<PluginId>, Status=Installed}">
 </StackPanel>
 ```
 
-## Show a element if the plugin is actived
-```
-<StackPanel Tag="{DynamicResource Th_HasData}">
-    <StackPanel.Style>
-        <Style>
-            <Setter Property="Visibility" Value="Visible" />
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="{x:Null}">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-    </StackPanel.Style>
+### Visibility depending the element visibility parameter in plugin settings
 
-    <here your custom code or a element predefined with extension>
+If the item is not enabled in the plugin settings, it is collapsed.
+
+### Visibility according to the visibility of the element
+
+```
+<StackPanel Visibility="{Binding ElementName=<SourceName>_<ElementName>, Path=Visibility}">
 </StackPanel>
 ```
 
-## Show a element if there is data and the plugin is actived
-```
-<StackPanel Tag="{DynamicResource Th_HasData}">
-    <StackPanel.Style>
-        <Style>
-            <Setter Property="Visibility" Value="Visible" />
-            <Style.Triggers>
-                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="{x:Null}">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </DataTrigger>
-                <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self}, Path=Tag}" Value="False">
-                    <Setter Property="Visibility" Value="Collapsed" />
-                </DataTrigger>
-            </Style.Triggers>
-        </Style>
-    </StackPanel.Style>
+## Plugin elements
 
-    <here your custom code or a element predefined with extension>
-</StackPanel>
+### ViewItem (supporting the different options in the plugin settings)
 ```
-
-## Example to use Tm_FeaturesList            
+<ContentControl x:Name="ThemeModifier_PluginIcon" />
 ```
-<Grid>
-    <ItemsControl ItemsSource="{DynamicResource Tm_FeaturesList}">
-        <ItemsControl.ItemsPanel>
-            <ItemsPanelTemplate>
-                <UniformGrid Columns="{DynamicResource Tm_FeaturesListCount}" />
-            </ItemsPanelTemplate>
-        </ItemsControl.ItemsPanel>
-        <ItemsControl.ItemTemplate>
-            <DataTemplate>
-                <StackPanel Width="40" Height="40">
-                    <Image Width="38" Source="{Binding Icon}" Stretch="UniformToFill" 
-                            ToolTip="{Binding Name}" Margin="0,8.3,0,0" />
-                </StackPanel>
-            </DataTemplate>
-        </ItemsControl.ItemTemplate>
-    </ItemsControl>
-</Grid>
-```
-
-## Show list features
-```
-<StackPanel Name="PART_TmFeaturesList" With="optional" Height="optional" />
-```
-![](https://i.imgur.com/VeUzgNX.png)
