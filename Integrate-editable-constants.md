@@ -23,7 +23,7 @@ Constants:
 
 ## Integrate in new file _thememodifier.yaml_ in same folder that _theme.yaml_
 To allow editing of your variables, you must add the key.
-![](https://i.imgur.com/Vxx5nER.png)
+![](https://i.imgur.com/Vxx5nER.png?1)
 
 ## Title
 If the variable does not exist in _Constants.xaml_, it will become a title.
